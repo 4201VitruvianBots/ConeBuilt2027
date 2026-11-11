@@ -2,7 +2,9 @@ package first.robot;
 
 import first.robot.constants.SWERVE;
 import first.robot.constants.USB;
+import first.robot.generated.V2Constants;
 import first.robot.subsystems.*;
+import first.robot.subsystems.CommandSwerveDrivetrain;
 import first.team4201.lib.simulation.FieldSim;
 import first.team4201.lib.utils.CtreTelemetry;
 import org.wpilib.command2.Command;
@@ -47,10 +49,14 @@ public class RobotContainer {
   @Logged(importance = Logged.Importance.INFO)
   private Vision m_vision;
 
+  @Logged(importance = Logged.Importance.INFO)
+  private CommandSwerveDrivetrain m_drivetrain;
+
   public RobotContainer() {
     initBindings();
     initSubsystems();
     initTelemetry();
+
   }
 
   public void initSubsystems() {
@@ -61,6 +67,7 @@ public class RobotContainer {
     m_intakePivot = new IntakePivot();
     m_uptake = new Uptake();
     m_vision = new Vision();
+    m_drivetrain = new CommandSwerveDrivetrain(V2Constants.DrivetrainConstants, V2Constants.FrontLeft, V2Constants.FrontRight, V2Constants.BackLeft, V2Constants.BackRight);
   }
 
   public void initBindings() {
