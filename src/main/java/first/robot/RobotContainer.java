@@ -46,8 +46,8 @@ public class RobotContainer {
   @Logged(importance = Logged.Importance.INFO)
   private Uptake m_uptake;
 
-  @Logged(importance = Logged.Importance.INFO)
-  private Vision m_vision;
+//  @Logged(importance = Logged.Importance.INFO)
+//  private Vision m_vision;
 
   @Logged(importance = Logged.Importance.INFO)
   private CommandSwerveDrivetrain m_drivetrain;
@@ -66,7 +66,7 @@ public class RobotContainer {
     m_intake = new Intake();
     m_intakePivot = new IntakePivot();
     m_uptake = new Uptake();
-    m_vision = new Vision();
+    //m_vision = new Vision();
     m_drivetrain = new CommandSwerveDrivetrain(V2Constants.DrivetrainConstants, V2Constants.FrontLeft, V2Constants.FrontRight, V2Constants.BackLeft, V2Constants.BackRight);
   }
 
@@ -89,7 +89,7 @@ public class RobotContainer {
   }
 
   public void initTelemetry() {
-    m_vision.registerFieldSim(m_fieldSim);
+//    m_vision.registerFieldSim(m_fieldSim);
 
     initSideChooser();
     initAutoChooser();

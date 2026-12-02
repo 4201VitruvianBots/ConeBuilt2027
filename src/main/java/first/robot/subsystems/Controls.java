@@ -188,16 +188,16 @@ public class Controls extends SubsystemBase {
 
     // Update vision alerts
     alertMap.get("vision").set(false);
-    m_subsystemMap.computeIfPresent(
-        "Vision",
-        (v, s) -> {
-          var vision = (Vision) s;
-          if (!vision.llfConnected()) {
-            alertMap.get("vision").setText("The front limelight is disconnected!");
-            alertMap.get("vision").set(true);
-          }
-          return vision;
-        });
+//    m_subsystemMap.computeIfPresent(
+//        "Vision",
+//        (v, s) -> {
+//          var vision = (Vision) s;
+//          if (!vision.llfConnected()) {
+//            alertMap.get("vision").setText("The front limelight is disconnected!");
+//            alertMap.get("vision").set(true);
+//          }
+//          return vision;
+//        });
 
     var avgRuntime = epilogueBuffer.calculate(epilogueRuntimeSub.get());
     alertMap.get("epilogue").set(avgRuntime > 40);
@@ -218,7 +218,7 @@ public class Controls extends SubsystemBase {
       alertMap.get("allianceInit").set(!m_allianceInit);
 
       // Update field constants
-      FIELD.updateConstants();
+//      FIELD.updateConstants();
     }
   }
 }
