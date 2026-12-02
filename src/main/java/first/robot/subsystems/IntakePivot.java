@@ -15,6 +15,7 @@ import com.ctre.phoenix6.controls.MotionMagicTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.GravityTypeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.robot.constants.CAN;
@@ -23,6 +24,7 @@ import first.robot.constants.INTAKE.PIVOT.PIVOT_SETPOINT;
 import first.team4201.lib.utils.CtreUtils;
 
 import org.wpilib.command2.Command;
+import org.wpilib.command2.RunCommand;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.epilogue.Logged;
 import org.wpilib.units.measure.Angle;
@@ -54,6 +56,7 @@ public class IntakePivot extends SubsystemBase {
 
     config.Slot0.GravityType = GravityTypeValue.Arm_Cosine;
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
     config.ClosedLoopGeneral.ContinuousWrap = false;
 
     config.MotionMagic.MotionMagicAcceleration = PIVOT.kMotionMagicAcceleration;
@@ -64,10 +67,17 @@ public class IntakePivot extends SubsystemBase {
     config.CurrentLimits.StatorCurrentLimitEnable = true;
 
     CtreUtils.configureTalonFx(m_motor, config);
+    m_motor.setPosition(0);
   }
 
   public void setPosition(Angle radians) {
     m_desiredAngle = Degrees.of(Math.clamp(radians.in(Radians), PIVOT.kMinAngle.in(Radians), PIVOT.kMaxAngle.in(Radians)));
+    m_motor.setControl(m_request.withPosition(m_desiredAngle.in(Rotations)));
+  }
+
+  // TODO: don't use this II
+  public void setPercentOut(double speed) {
+    m_motor.setThrottle(speed);
   }
 
   public Angle getAngle() {
@@ -78,11 +88,19 @@ public class IntakePivot extends SubsystemBase {
     return getAngle().in(Degrees);
   }
 
+  @Logged(name="Connection Status", importance=Logged.Importance.DEBUG)
+  public boolean isConnected() {
+    return m_motor.isConnected();
+  }
+
   ///set intake to point (in **radians** because they are superior)
   public Command command(PIVOT_SETPOINT setpoint) {
     return this.runOnce(() -> setPosition(setpoint.getAngle()));
   }
 
+  public Command sendPivotDown() {
+    return this.startEnd(() -> new RunCommand(() -> setPercentOut(0.5), this).withTimeout(2.0), () -> m_motor.setPosition(PIVOT_SETPOINT.INTAKING.getAngle().in(Rotations)));
+  }
 
 
   @Override

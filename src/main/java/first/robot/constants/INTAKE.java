@@ -7,7 +7,31 @@ import org.wpilib.units.measure.Angle;
 
 public class INTAKE {
 
-  public class ROLLERS {}
+  public class ROLLERS {
+        public static final double kP = 1.0; //do we really need these?
+        public static final double kD = 1.0;
+
+        public static final double kStatorCurrentLimit = 40;
+
+        public static final DCMotor intakeGearBox = DCMotor.getKrakenX60Foc(2);
+        public static final double kGearRatio = 1.0;
+
+        public enum INTAKE_SPEED {
+            IDLE(0.0),
+            REVERSING(-0.2),
+            INTAKING(0.9);
+
+            private final double percentOut;
+
+            INTAKE_SPEED(final double percentOut) {
+                this.percentOut = percentOut;
+            }
+
+            public double getValue() {
+                return percentOut;
+            }
+        }
+  }
 
   
     public class PIVOT {
@@ -33,6 +57,7 @@ public class INTAKE {
 
         public enum PIVOT_SETPOINT {
             STOWED(Degrees.of(0.0)),
+            SHOOTING(Degrees.of(15.0)),
             INTAKING(Degrees.of(126.53)); 
 
             private final Angle angle;
