@@ -4,10 +4,6 @@ import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Second;
 import static org.wpilib.units.Units.Volts;
 
-import bline.commands.FollowPath;
-import bline.commands.FollowPathV2;
-import bline.following.DriveType;
-import bline.path.Path;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -25,6 +21,9 @@ import first.team4201.lib.config.PIDConstants;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
+import frc.robot.lib.BLine.commands.FollowPathV2;
+import frc.robot.lib.BLine.following.DriveType;
+import frc.robot.lib.BLine.path.Path;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.sysid.SysIdRoutine;
 import org.wpilib.driverstation.*;
@@ -184,12 +183,12 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Sw
       startSimThread();
     }
 
-    FollowPath.setDoubleLoggingConsumer(
+    FollowPathV2.setDoubleLoggingConsumer(
         value -> Telemetry.log(value.getFirst(), value.getSecond()));
-    FollowPath.setBooleanLoggingConsumer(
+    FollowPathV2.setBooleanLoggingConsumer(
         value -> Telemetry.log(value.getFirst(), value.getSecond()));
-    FollowPath.setPoseLoggingConsumer(value -> Telemetry.log(value.getFirst(), value.getSecond()));
-    FollowPath.setTranslationListLoggingConsumer(
+    FollowPathV2.setPoseLoggingConsumer(value -> Telemetry.log(value.getFirst(), value.getSecond()));
+    FollowPathV2.setTranslationListLoggingConsumer(
         value -> Telemetry.log(value.getFirst(), value.getSecond()));
   }
 

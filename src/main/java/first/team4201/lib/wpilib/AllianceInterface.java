@@ -1,6 +1,6 @@
 package first.team4201.lib.wpilib;
 
-import frc.robot.subsystems.Controls;
+import first.robot.subsystems.Controls;
 
 public interface AllianceInterface {
   static boolean isBlue() {
