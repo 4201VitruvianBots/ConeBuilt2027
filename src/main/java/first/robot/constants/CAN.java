@@ -47,7 +47,7 @@ public class CAN {
   public static final int kShooterRollerMotor1 = 40;
   public static final int kShooterRollerMotor2 = 41;
   public static final int kShooterRollerMotor3 = 42;
-  public static final int kShooterRollerMotor4 = 43; // TODO: change to a value that is real
+  public static final int kShooterRollerMotor4 = 43;
 
   public static final int kIndexerMotor1 = 51;
   public static final int kIndexerMotor2 = 50;
